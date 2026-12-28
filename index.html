@@ -13,13 +13,30 @@ main{max-width:1100px;margin:auto;padding:24px 20px}section,article{scroll-margi
 article{background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:clamp(18px,4vw,40px);margin:32px auto;max-width:900px}article h2{margin:4px 0 16px}
 figure{margin:0 0 16px}figure img{display:block;width:100%;height:auto;border:1px solid #dde3ec;border-radius:8px}figcaption{font-size:14px;color:#566079;margin-top:8px;text-align:center}
 ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}li{background:#eaf1fb;border-radius:99px;padding:4px 12px;font-size:14px}
-footer{text-align:center;padding:40px 20px;color:#566079}</style></head>
+footer{text-align:center;padding:40px 20px;color:#566079}
+body{background:#f7f8fb}h1,h2{letter-spacing:-.02em;line-height:1.2}
+header{background:linear-gradient(135deg,#0b1d36,#17407a);padding:64px 20px 80px}
+.avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #ffffff55;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px;margin:-70px auto 24px;padding:0 0;position:relative}
+.stats div{background:#fff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 8px 24px #14213d1a}.stats b{display:block;font-size:28px;color:#0b63ce}
+#services ul li{background:#fff;border:1px solid #dde3ec;padding:8px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filters button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #c9d3e3;background:#fff;color:#14213d;border-radius:99px;padding:6px 16px}.filters button[aria-pressed=true]{background:#0f2747;color:#fff}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px)}.card[hidden]{display:none}
+article{max-width:none;display:grid;grid-template-columns:1.4fr 1fr;gap:8px 32px;align-content:start}article figure{grid-column:1;grid-row:1/span 6;margin:0}
+article>:not(figure){grid-column:2;margin-block:0;justify-self:start}
+@media(max-width:760px){article{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+.contact{background:#0f2747;color:#fff;border-radius:12px;text-align:center;padding:40px 20px;margin:32px 0}
+</style>
+<meta name="description" content="Social media marketing portfolio of Md. Ibrahim Kholil: profile setup, page and group management, content design and YouTube.">
+<meta property="og:title" content="Md. Ibrahim Kholil – Social Media Marketing Portfolio"></head>
 <body>
 <nav><strong>Md. Ibrahim Kholil</strong><a href="#projects">Projects</a><a href="#services">Services</a><a href="https://engrkholil.github.io/">About me</a></nav>
-<header><h1>Social Media Marketing Portfolio</h1><p>Profile setup, page and group management, content design and YouTube channel work, 2019–2025.</p><a class="btn" href="#projects">View projects</a></header>
+<header><img class="avatar" src="https://engrkholil.github.io/portrait.jpg" alt="Md. Ibrahim Kholil" onerror="this.remove()"><h1>Social Media Marketing Portfolio</h1><p>Profile setup, page and group management, content design and YouTube channel work, 2019–2025.</p><a class="btn" href="#projects">View projects</a></header>
 <main>
+<div class="stats"><div><b>16</b>portfolio projects</div><div><b>9.6K + 12K</b>members in two groups I help run</div><div><b>207</b>YouTube subscribers</div></div>
 <section id="services"><h2>Services</h2><ul><li>Profile setup</li><li>Page management</li><li>Group moderation</li><li>Social media post design</li><li>YouTube channel work</li></ul></section>
-<section id="projects"><h2>Projects</h2><div class="grid">
+<section id="projects"><h2>Projects</h2><div class="filters"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Video</button><button type="button" aria-pressed="false">Facebook</button><button type="button" aria-pressed="false">Design</button><button type="button" aria-pressed="false">Instagram</button><button type="button" aria-pressed="false">Twitter</button><button type="button" aria-pressed="false">LinkedIn</button><button type="button" aria-pressed="false">Startup platforms</button><button type="button" aria-pressed="false">Pinterest</button><button type="button" aria-pressed="false">Reddit</button></div><div class="grid">
 <a class="card" href="#youtube"><img src="images/youtube.jpg" alt="" loading="lazy"><span class="tag">Video</span><strong>YouTube Tutorial Channel on Social Marketing</strong><small>My tutorial channel, earlier and later</small></a>
 <a class="card" href="#fbgroups"><img src="images/fbgroups.jpg" alt="" loading="lazy"><span class="tag">Facebook</span><strong>Facebook Community Group Management</strong><small>Communities of 9.6K and 12K members</small></a>
 <a class="card" href="#fbpages"><img src="images/fbpages.jpg" alt="" loading="lazy"><span class="tag">Facebook</span><strong>Facebook Business Page Setup and Management</strong><small>Business pages with branded covers</small></a>
@@ -165,6 +182,11 @@ footer{text-align:center;padding:40px 20px;color:#566079}</style></head>
 <ul><li>Reddit</li><li>Profile setup</li></ul>
 <a href="#projects">↑ All projects</a>
 </article>
+<section class="contact"><h2>Want to know more about my work?</h2><p>My background and profiles are on my main website.</p><a class="btn" href="https://engrkholil.github.io/">Visit my website</a></section>
 </main>
 <footer>© Md. Ibrahim Kholil</footer>
-</body></html>
+<script>
+const bs=document.querySelectorAll('.filters button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('.card').forEach(c=>c.hidden=b.textContent!=='All'&&c.querySelector('.tag').textContent!==b.textContent)});
+</script></body></html>
